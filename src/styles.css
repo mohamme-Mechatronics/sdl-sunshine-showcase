@@ -149,15 +149,7 @@ html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { letter-spacing: 0; 
  * then scrim only the side the words sit on so the panels stay visible.
  */
 @utility hero-photo {
-  filter: saturate(1.22) contrast(1.1) brightness(1.04);
-  transform: scale(1.02);
-}
-/* Phones: the field is shown small and sharp in its own frame, so the backdrop
-   only carries its colour and light — a deliberate blur, never a stretched one. */
-@utility hero-bleed {
-  filter: blur(30px) saturate(1.12) brightness(1.3);
-  transform: scale(1.2);
-  opacity: 0.4;
+  filter: saturate(1.25) contrast(1.12) brightness(1.05);
 }
 @utility hero-scrim {
   --hero-angle: 100deg;
@@ -186,11 +178,10 @@ html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { letter-spacing: 0; 
 @utility hero-scrim-m {
   background:
     linear-gradient(180deg,
-      color-mix(in oklab, var(--background) 94%, transparent) 0%,
-      color-mix(in oklab, var(--background) 82%, transparent) 30%,
-      color-mix(in oklab, var(--background) 46%, transparent) 54%,
-      color-mix(in oklab, var(--background) 8%, transparent) 72%,
-      transparent 84%),
+      color-mix(in oklab, var(--background) 88%, transparent) 0%,
+      color-mix(in oklab, var(--background) 70%, transparent) 28%,
+      color-mix(in oklab, var(--background) 30%, transparent) 48%,
+      transparent 62%),
     linear-gradient(180deg, transparent 84%, var(--background) 100%);
 }
 html[dir="rtl"] .hero-scrim { --hero-angle: 260deg; }

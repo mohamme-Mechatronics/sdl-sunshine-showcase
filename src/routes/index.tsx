@@ -35,8 +35,7 @@ function Index() {
   return (
     <>
       <section className="relative min-h-screen overflow-hidden pt-14">
-        <img src={heroField.url} alt="Solar farm with SDL panels" fetchPriority="high" className="hero-photo absolute inset-0 hidden h-full w-full object-cover object-center lg:block" />
-        <img src={heroField.url} alt="" aria-hidden className="hero-bleed absolute inset-0 h-full w-full object-cover object-center lg:hidden" />
+        <img src={heroField.url} alt="Solar farm with SDL panels" fetchPriority="high" className="hero-photo absolute inset-0 h-full w-full object-cover object-center" />
         <div className="hero-scrim absolute inset-0 hidden lg:block" />
         <div className="hero-scrim-m absolute inset-0 lg:hidden" />
         <div className="hero-sheen absolute inset-0" />
@@ -56,9 +55,6 @@ function Index() {
               <Link to="/about" className="inline-flex items-center rounded-full border border-border/80 bg-card/90 px-6 py-3.5 font-semibold text-navy shadow-soft backdrop-blur hover:border-primary md:px-7 md:py-4">
                 {t.cta.discover}
               </Link>
-            </div>
-            <div className="mt-10 overflow-hidden rounded-3xl border border-border/70 shadow-elegant lg:hidden">
-              <img src={heroField.url} alt="SDL panels across a solar farm" loading="eager" className="h-full w-full object-cover" />
             </div>
           </div>
           <div className="relative flex justify-center pt-4 lg:pt-0">
