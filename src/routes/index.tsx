@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Cpu, Layers, ShieldCheck, Sun, BadgeCheck, Factory, Building2, Home } from "lucide-react";
 import panel from "@/assets/sdl-panel.png.asset.json";
 import hero from "@/assets/hero-farm.jpg";
+import heroField from "@/assets/solar-field-aerial.jpg.asset.json";
 import factory from "@/assets/factory.jpg";
 import rooftop from "@/assets/rooftop.jpg";
 import { useLang } from "@/lib/i18n";
@@ -34,7 +35,7 @@ function Index() {
   return (
     <>
       <section className="relative min-h-screen overflow-hidden pt-20">
-        <img src={hero} alt="Solar farm with SDL panels" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
+        <img src={heroField.url} alt="Solar farm with SDL panels" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 bg-linear-to-r from-background via-background/85 to-background/10 rtl:bg-linear-to-l" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 lg:grid-cols-2 lg:py-28">
           <div>
