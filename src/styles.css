@@ -156,11 +156,11 @@ html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { letter-spacing: 0; 
   --hero-angle: 100deg;
   background:
     linear-gradient(var(--hero-angle),
-      color-mix(in oklab, var(--background) 92%, transparent) 0%,
-      color-mix(in oklab, var(--background) 66%, transparent) 26%,
-      color-mix(in oklab, var(--background) 34%, transparent) 48%,
-      color-mix(in oklab, var(--background) 8%, transparent) 68%,
-      transparent 86%),
+      color-mix(in oklab, var(--background) 93%, transparent) 0%,
+      color-mix(in oklab, var(--background) 72%, transparent) 26%,
+      color-mix(in oklab, var(--background) 42%, transparent) 48%,
+      color-mix(in oklab, var(--background) 12%, transparent) 68%,
+      transparent 88%),
     linear-gradient(180deg,
       color-mix(in oklab, var(--background) 28%, transparent) 0%,
       transparent 16%,
@@ -168,12 +168,26 @@ html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { letter-spacing: 0; 
       var(--background) 100%);
 }
 @utility hero-sheen {
-  background: radial-gradient(65% 55% at 82% 18%,
+  --sheen-x: 82%;
+  background: radial-gradient(65% 55% at var(--sheen-x) 18%,
     color-mix(in oklab, var(--sun-1) 45%, transparent) 0%,
     transparent 70%);
   mix-blend-mode: soft-light;
 }
-html[dir="rtl"] .hero-scrim { --hero-angle: 80deg; }
+/* Small screens: the words run full width, so the fade comes from the top
+   and the field is left vivid across the lower half. */
+@utility hero-scrim-m {
+  background:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--background) 94%, transparent) 0%,
+      color-mix(in oklab, var(--background) 82%, transparent) 30%,
+      color-mix(in oklab, var(--background) 46%, transparent) 54%,
+      color-mix(in oklab, var(--background) 8%, transparent) 72%,
+      transparent 84%),
+    linear-gradient(180deg, transparent 84%, var(--background) 100%);
+}
+html[dir="rtl"] .hero-scrim { --hero-angle: 260deg; }
+html[dir="rtl"] .hero-sheen { --sheen-x: 18%; }
 @utility shadow-elegant { box-shadow: var(--shadow-elegant); }
 @utility shadow-soft { box-shadow: var(--shadow-soft); }
 
