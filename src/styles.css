@@ -104,6 +104,7 @@
   --sun-3: oklch(0.62 0.23 32);
   --navy: oklch(0.24 0.07 264);
   --gradient-sun: linear-gradient(110deg, var(--sun-1), var(--sun-2) 50%, var(--sun-3));
+  --gradient-sun-deep: linear-gradient(110deg, oklch(0.79 0.17 82), var(--sun-2) 45%, var(--sun-3));
   --gradient-sky: linear-gradient(180deg, oklch(0.97 0.02 240), var(--background));
   --shadow-elegant: 0 30px 60px -25px color-mix(in oklab, var(--primary) 30%, transparent);
   --shadow-soft: 0 10px 30px -12px color-mix(in oklab, var(--foreground) 15%, transparent);
@@ -139,8 +140,40 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { letter-spacing: 0; }
 
 @utility text-sun { background-image: var(--gradient-sun); background-clip: text; color: transparent; }
+@utility text-sun-deep { background-image: var(--gradient-sun-deep); background-clip: text; color: transparent; }
 @utility bg-sun { background-image: var(--gradient-sun); }
 @utility bg-sky { background-image: var(--gradient-sky); }
+
+/*
+ * Hero photo treatment: keep the modules crisp and sunlit instead of hazy,
+ * then scrim only the side the words sit on so the panels stay visible.
+ */
+@utility hero-photo {
+  filter: saturate(1.22) contrast(1.1) brightness(1.04);
+  transform: scale(1.02);
+}
+@utility hero-scrim {
+  --hero-angle: 100deg;
+  background:
+    linear-gradient(var(--hero-angle),
+      color-mix(in oklab, var(--background) 92%, transparent) 0%,
+      color-mix(in oklab, var(--background) 66%, transparent) 26%,
+      color-mix(in oklab, var(--background) 34%, transparent) 48%,
+      color-mix(in oklab, var(--background) 8%, transparent) 68%,
+      transparent 86%),
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--background) 28%, transparent) 0%,
+      transparent 16%,
+      transparent 70%,
+      var(--background) 100%);
+}
+@utility hero-sheen {
+  background: radial-gradient(65% 55% at 82% 18%,
+    color-mix(in oklab, var(--sun-1) 45%, transparent) 0%,
+    transparent 70%);
+  mix-blend-mode: soft-light;
+}
+html[dir="rtl"] .hero-scrim { --hero-angle: 80deg; }
 @utility shadow-elegant { box-shadow: var(--shadow-elegant); }
 @utility shadow-soft { box-shadow: var(--shadow-soft); }
 

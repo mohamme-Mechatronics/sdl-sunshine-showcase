@@ -35,29 +35,30 @@ function Index() {
   return (
     <>
       <section className="relative min-h-screen overflow-hidden pt-14">
-        <img src={heroField.url} alt="Solar farm with SDL panels" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
-        <div className="absolute inset-0 bg-linear-to-r from-background via-background/85 to-background/10 rtl:bg-linear-to-l" />
+        <img src={heroField.url} alt="Solar farm with SDL panels" className="hero-photo absolute inset-0 h-full w-full object-cover object-center" fetchPriority="high" />
+        <div className="hero-scrim absolute inset-0" />
+        <div className="hero-sheen absolute inset-0" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 lg:grid-cols-2 lg:py-28">
           <div>
-            <div className="animate-rise inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-1.5 text-xs font-semibold text-primary shadow-soft">
+            <div className="animate-rise inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-4 py-1.5 text-xs font-semibold text-primary shadow-soft backdrop-blur-sm">
               <span className="h-2 w-2 rounded-full bg-sun" /> {t.hero.eyebrow}
             </div>
             <h1 className="animate-rise mt-6 text-5xl font-extrabold leading-[1.05] text-navy md:text-7xl">
               {t.hero.title1} <span className="block text-sun">{t.hero.title2}</span>
             </h1>
-            <p className="animate-rise mt-6 max-w-xl text-lg text-muted-foreground">{t.hero.sub}</p>
+            <p className="animate-rise mt-6 max-w-xl text-lg font-medium text-foreground/85">{t.hero.sub}</p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Link to="/products" className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground shadow-elegant transition-transform hover:-translate-y-0.5">
                 {t.cta.explore} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </Link>
-              <Link to="/about" className="inline-flex items-center rounded-full border border-border bg-card/80 px-7 py-4 font-semibold text-foreground hover:border-primary">
+              <Link to="/about" className="inline-flex items-center rounded-full border border-border/80 bg-card/90 px-7 py-4 font-semibold text-navy shadow-soft backdrop-blur hover:border-primary">
                 {t.cta.discover}
               </Link>
             </div>
           </div>
-          <div className="relative hidden justify-center lg:flex">
-            <div className="absolute inset-10 rounded-full bg-sun opacity-30 blur-3xl" />
-            <img src={panel.url} alt="SDL bifacial solar module" className="animate-floaty relative w-[85%] drop-shadow-2xl" />
+          <div className="relative flex justify-center pt-4 lg:pt-0">
+            <div className="absolute inset-x-10 inset-y-8 rounded-full bg-sun opacity-25 blur-3xl" />
+            <img src={panel.url} alt="SDL bifacial solar module" className="animate-floaty relative w-[58%] max-w-[280px] drop-shadow-2xl lg:w-[85%] lg:max-w-none" />
           </div>
         </div>
       </section>
