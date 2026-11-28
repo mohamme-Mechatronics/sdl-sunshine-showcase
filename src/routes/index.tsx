@@ -34,7 +34,7 @@ function Index() {
   const { t } = useLang();
   return (
     <>
-      <section className="relative min-h-screen overflow-hidden pt-20">
+      <section className="relative min-h-screen overflow-hidden pt-14">
         <img src={heroField.url} alt="Solar farm with SDL panels" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 bg-linear-to-r from-background via-background/85 to-background/10 rtl:bg-linear-to-l" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 lg:grid-cols-2 lg:py-28">
