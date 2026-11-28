@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Cpu, Layers, ShieldCheck, Sun, BadgeCheck, Factory, Building2, Home } from "lucide-react";
 import panel from "@/assets/sdl-panel.png.asset.json";
 import hero from "@/assets/hero-farm.jpg";
-import heroField from "@/assets/solar-field-aerial.jpg.asset.json";
+import heroField from "@/assets/solar-field-aerial-hd.jpg.asset.json";
 import factory from "@/assets/factory.jpg";
 import rooftop from "@/assets/rooftop.jpg";
 import { useLang } from "@/lib/i18n";
